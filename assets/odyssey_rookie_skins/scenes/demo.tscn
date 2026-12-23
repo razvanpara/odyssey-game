@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://backgrounds/01_harbor.png" id="bg"]
+[ext_resource type="TileSet" path="res://tiles/tileset.tres" id="ts"]
+[ext_resource type="Script" path="res://scripts/demo.gd" id="demo"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="player"]
+[ext_resource type="SpriteFrames" path="res://skins/animals/characters/kalli_frames.tres" id="kalli"]
+[ext_resource type="SpriteFrames" path="res://skins/animals/characters/methuselos_frames.tres" id="meth"]
+[ext_resource type="SpriteFrames" path="res://skins/animals/enemies/crab_frames.tres" id="crab"]
+
+[sub_resource type="CapsuleShape2D" id="cap"]
+radius = 11.0
+height = 50.0
+
+[node name="Demo" type="Node2D"]
+script = ExtResource("demo")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Ground" type="TileMapLayer" parent="."]
+tile_set = ExtResource("ts")
+
+[node name="Coach" type="AnimatedSprite2D" parent="."]
+position = Vector2(80, 291)
+sprite_frames = ExtResource("meth")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Crab" type="AnimatedSprite2D" parent="."]
+position = Vector2(480, 297)
+sprite_frames = ExtResource("crab")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="Kalli" type="CharacterBody2D" parent="."]
+position = Vector2(200, 250)
+script = ExtResource("player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Kalli"]
+position = Vector2(0, -28)
+sprite_frames = ExtResource("kalli")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="Kalli"]
+position = Vector2(0, -25)
+shape = SubResource("cap")
